@@ -1,0 +1,199 @@
+/* ==========================================================================
+   BLUE LOTUS — ADATTAMENTO RESPONSIVE (v06)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .main-nav {
+    gap: 12px;
+  }
+
+  .main-nav a {
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
+  }
+
+  .manifesto-grid,
+  .epk-overview {
+    gap: 5vw;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  .site-header {
+    height: 72px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    z-index: 45;
+  }
+
+  .menu-toggle i {
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--ivory);
+  }
+
+  .main-nav {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    padding: 32px var(--pad) 40px;
+    background: rgba(15, 24, 19, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-bottom: 1px solid rgba(204, 166, 102, 0.28);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .hero {
+    min-height: 640px;
+    padding-top: 84px;
+  }
+
+  .hero-bottom-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    bottom: 20px;
+  }
+
+  .manifesto-grid,
+  .release-placeholder,
+  .live-layout,
+  .content-grid,
+  .prose-two,
+  .contact-grid,
+  .epk-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .manifesto-grid {
+    padding-top: 48px;
+    gap: 32px;
+  }
+
+  .manifesto-copy {
+    padding: 24px;
+  }
+
+  .display {
+    font-size: clamp(46px, 12.5vw, 80px);
+  }
+
+  .split-heading,
+  .band-bottom,
+  .journal-heading {
+    display: block;
+  }
+
+  .split-heading {
+    margin: 52px 0 34px;
+  }
+
+  .split-heading p {
+    margin: 20px 0 0;
+  }
+
+  .release-placeholder {
+    gap: 30px;
+  }
+
+  .band-strip-members,
+  .member-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .band-strip-members .member-mini-slot:last-child,
+  .member-grid .member-card:last-child {
+    grid-column: span 2;
+  }
+
+  .band-bottom .display {
+    margin-bottom: 20px;
+  }
+
+  .live-layout {
+    padding-top: 52px;
+    gap: 42px;
+  }
+
+  .live-mini-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .journal-heading .text-link {
+    margin-top: 22px;
+  }
+
+  .journal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tile-large {
+    grid-row: auto;
+    min-height: 340px;
+  }
+
+  .tile-small {
+    min-height: 220px;
+  }
+
+  .closing {
+    min-height: 520px;
+  }
+
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .page-hero {
+    padding-top: 138px;
+  }
+
+  .page-title {
+    margin: 52px 0 24px;
+  }
+
+  .event-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .event-row .event-city {
+    justify-self: start;
+  }
+
+  .media-row {
+    grid-template-columns: 32px 1fr;
+  }
+
+  .media-row-actions,
+  .media-row-status {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

@@ -1,0 +1,1751 @@
+/* ==========================================================================
+   BLUE LOTUS — FOGLIO DI STILE PRINCIPALE (v14 — ORGANIC PSYCHEDELIA)
+   Palette:
+     Deep Forest (Notte):      #0f1813
+     Moss Green (Bosco):       #233e34
+     Indigo Mystique (Cosmo):  #263954
+     Warm Terracotta (Terra):  #8c4a32
+     Saffron Gold (Luce):      #cca666
+     Parchment Cream (Carta):  #ede4d0
+   ========================================================================== */
+
+:root {
+  --forest: #0f1813;
+  --forest-deep: #090f0c;
+  --moss: #233e34;
+  --indigo: #263954;
+  --terracotta: #8c4a32;
+  --gold: #cca666;
+  --gold-soft: rgba(204, 166, 102, 0.34);
+  --ivory: #ede4d0;
+  --muted: #b8b2a2;
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pad: clamp(22px, 6vw, 92px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--forest);
+}
+
+body {
+  margin: 0;
+  background: var(--forest);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.35s ease, border-color 0.35s ease, background-color 0.35s ease, transform 0.4s var(--ease);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.085;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+  animation: grain 0.28s steps(2) infinite;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGAZIONE FLUIDA
+   ========================================================================== */
+.site-header {
+  height: 84px;
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border-bottom: 1px solid rgba(204, 166, 102, 0.14);
+  transition: background-color 0.45s var(--ease), height 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+.site-header.is-scrolled {
+  height: 70px;
+  background: linear-gradient(90deg, rgba(15, 24, 19, 0.92), rgba(28, 43, 47, 0.92), rgba(15, 24, 19, 0.92));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(204, 166, 102, 0.28);
+}
+
+.wordmark,
+.footer-mark {
+  font-family: var(--serif);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.version-pill {
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(204, 166, 102, 0.42);
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: rgba(204, 166, 102, 0.08);
+}
+
+.wordmark-lotus {
+  width: 28px;
+  height: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+}
+
+.main-nav a {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(237, 228, 208, 0.8);
+  position: relative;
+  padding-block: 4px;
+}
+
+.main-nav a::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%) scale(0);
+  font-size: 8px;
+  color: var(--gold);
+  transition: transform 0.35s var(--ease);
+}
+
+.main-nav a:hover,
+.main-nav a.is-active {
+  color: var(--gold);
+}
+
+.main-nav a:hover::after,
+.main-nav a.is-active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+.main-nav a.nav-epk {
+  color: var(--ivory);
+  border: 1px solid rgba(204, 166, 102, 0.45);
+  border-radius: 999px;
+  padding: 7px 15px;
+  background: rgba(204, 166, 102, 0.08);
+}
+
+.main-nav a.nav-epk::after {
+  display: none;
+}
+
+.main-nav a.nav-epk:hover {
+  border-color: var(--gold);
+  background: rgba(204, 166, 102, 0.2);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   DIVISORI ORGANICI ONDULATI TRA LE SEZIONI
+   ========================================================================== */
+.wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin-top: -1px;
+  pointer-events: none;
+}
+
+.wave-divider svg {
+  display: block;
+  width: calc(100% + 2px);
+  height: clamp(34px, 5vw, 68px);
+}
+
+/* ==========================================================================
+   01 — HERO PSICHEDELICA & RITUALE
+   ========================================================================== */
+.hero {
+  height: 100svh;
+  min-height: 700px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 96px var(--pad) 78px;
+  background:
+    radial-gradient(circle at 26% 32%, rgba(140, 74, 50, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 76% 64%, rgba(38, 57, 84, 0.56) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 56%, #294c3e 0%, #15261f 46%, #0f1813 84%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, transparent 32%, rgba(9, 15, 12, 0.66) 100%);
+  pointer-events: none;
+}
+
+.hero-atmosphere {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-mandala-ring {
+  position: absolute;
+  width: min(86vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(204, 166, 102, 0.22);
+  box-shadow:
+    inset 0 0 90px rgba(204, 166, 102, 0.08),
+    0 0 0 46px rgba(35, 62, 52, 0.14),
+    0 0 0 110px rgba(38, 57, 84, 0.1);
+  animation: slowspin 90s linear infinite;
+}
+
+.hero-mandala-ring::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 44% 56% 52% 48% / 48% 43% 57% 52%;
+  border: 1px solid rgba(204, 166, 102, 0.25);
+  animation: morph 18s ease-in-out infinite alternate;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow,
+.section-kicker,
+.scroll-cue {
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-content > .eyebrow {
+  margin: 0 0 20px;
+  padding: 6px 16px;
+  border: 1px solid rgba(204, 166, 102, 0.32);
+  border-radius: 999px;
+  background: rgba(15, 24, 19, 0.45);
+}
+
+.hero-logo-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-lotus-emblem {
+  width: clamp(108px, 15vw, 154px);
+  height: auto;
+  color: var(--gold);
+  opacity: 0.94;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 28px rgba(204, 166, 102, 0.36));
+}
+
+.hero-wordmark {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-indent: 0.13em;
+  font-size: clamp(56px, 10.8vw, 148px);
+  line-height: 0.92;
+  background: linear-gradient(180deg, #f6eedc 10%, #dfc088 65%, #b5844c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 16px 46px rgba(0, 0, 0, 0.6));
+}
+
+.hero-subtitle {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.5vw, 30px);
+  color: rgba(237, 228, 208, 0.92);
+  margin: 24px 0 0;
+  max-width: 31ch;
+}
+
+.hero-bottom-bar {
+  position: absolute;
+  bottom: 26px;
+  left: var(--pad);
+  right: var(--pad);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-coord {
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(237, 228, 208, 0.56);
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  color: var(--ivory);
+  border: 1px solid rgba(204, 166, 102, 0.36);
+  border-radius: 999px;
+  padding: 8px 18px;
+  background: rgba(15, 24, 19, 0.52);
+}
+
+.scroll-cue:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.scroll-cue b {
+  height: 1px;
+  width: 28px;
+  background: var(--gold);
+  transform-origin: left;
+  animation: line 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   STRUTTURA SEZIONI & TIPOGRAFIA ORGANICA
+   ========================================================================== */
+.section-pad {
+  padding: clamp(86px, 11vw, 160px) var(--pad);
+  position: relative;
+}
+
+.section-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.32);
+  padding-bottom: 14px;
+  color: rgba(204, 166, 102, 0.86);
+  font-size: 9px;
+}
+
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(50px, 7.6vw, 114px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.display em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 18px;
+  align-items: center;
+  border: 1px solid rgba(204, 166, 102, 0.42);
+  border-radius: 999px;
+  padding: 12px 22px;
+  margin-top: 26px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(204, 166, 102, 0.06);
+}
+
+.text-link:hover {
+  border-color: var(--gold);
+  background: rgba(204, 166, 102, 0.18);
+  transform: translateY(-2px);
+}
+
+.text-link b {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(204, 166, 102, 0.55);
+  border-radius: 999px;
+  padding: 16px 28px;
+  font-size: 9.5px;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(15, 24, 19, 0.45);
+}
+
+.button-link:hover {
+  background: var(--gold);
+  color: var(--forest);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.button-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #d7b373 0%, #b7854b 100%);
+  color: var(--forest-deep);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 16px 28px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgba(183, 133, 75, 0.24);
+}
+
+.button-gold:hover {
+  background: transparent;
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   02 — MANIFESTO / VISIONE & ALCHIMIA SONORA
+   ========================================================================== */
+.manifesto {
+  background:
+    radial-gradient(circle at 82% 24%, rgba(140, 74, 50, 0.22), transparent 46%),
+    linear-gradient(145deg, #121f18 0%, #1d3229 55%, #152229 100%);
+  overflow: hidden;
+}
+
+.manifesto-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 7vw;
+  align-items: center;
+  padding-top: 72px;
+}
+
+.manifesto-copy {
+  max-width: 480px;
+  padding: 34px;
+  border-radius: 34px 12px 38px 16px;
+  border: 1px solid rgba(204, 166, 102, 0.26);
+  background: rgba(15, 24, 19, 0.48);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.manifesto-copy p,
+.muted-copy,
+.page-intro {
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: rgba(237, 228, 208, 0.85);
+}
+
+.spiritual-quote {
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border-left: 2px solid var(--gold);
+  background: rgba(204, 166, 102, 0.08);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.42;
+  color: var(--ivory);
+}
+
+.genre-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.genre-pills span {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 166, 102, 0.34);
+  background: rgba(35, 62, 52, 0.34);
+}
+
+.organic-stamp {
+  position: absolute;
+  right: 6%;
+  top: 14%;
+  font: italic 64px/0.72 var(--serif);
+  color: rgba(204, 166, 102, 0.09);
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   03 — MUSICA (COLONNA SONORA CORTOMETRAGGIO & CONCEPT ALBUM ANCESTRALITÀ)
+   ========================================================================== */
+.music-preview {
+  background:
+    radial-gradient(circle at 20% 70%, rgba(38, 57, 84, 0.42), transparent 50%),
+    #14231d;
+}
+
+.split-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin: 68px 0 56px;
+}
+
+.split-heading p {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: rgba(237, 228, 208, 0.78);
+  margin: 0 2% 6px 0;
+  max-width: 400px;
+}
+
+.release-placeholder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+}
+
+.release-art {
+  aspect-ratio: 1.12;
+  border-radius: 46% 54% 49% 51% / 51% 45% 55% 49%;
+  background:
+    radial-gradient(circle at 38% 34%, rgba(204, 166, 102, 0.34), transparent 36%),
+    radial-gradient(ellipse at 55% 42%, #50745d 0%, #233e34 38%, #0f1813 78%);
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(204, 166, 102, 0.34);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+  transition: border-color 0.5s ease, transform 0.6s var(--ease);
+  animation: morph 22s ease-in-out infinite alternate;
+}
+
+.release-placeholder:hover .release-art {
+  border-color: var(--gold);
+  transform: scale(1.02);
+}
+
+.release-art::before,
+.release-art::after {
+  content: "";
+  position: absolute;
+  border: 1px dashed rgba(204, 166, 102, 0.34);
+  border-radius: 50%;
+  width: 68%;
+  aspect-ratio: 1;
+}
+
+.release-art::after {
+  width: 86%;
+  border-style: solid;
+  border-color: rgba(204, 166, 102, 0.2);
+}
+
+.art-ring {
+  width: 44%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(204, 166, 102, 0.55);
+  border-radius: 50%;
+  box-shadow: 0 0 80px rgba(204, 166, 102, 0.28);
+  animation: slowspin 36s linear infinite;
+}
+
+.art-caption {
+  position: absolute;
+  font: italic 30px/0.95 var(--serif);
+  text-align: center;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  padding: 0 18px;
+}
+
+.art-index {
+  position: absolute;
+  bottom: 24px;
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.release-info h3 {
+  font: 400 clamp(36px, 4.4vw, 60px)/0.98 var(--serif);
+  margin: 14px 0 14px;
+  color: var(--ivory);
+}
+
+.tracklist-box {
+  margin: 18px 0 22px;
+  padding: 20px 24px;
+  border-radius: 26px 12px 26px 12px;
+  border: 1px solid rgba(204, 166, 102, 0.3);
+  background: rgba(15, 24, 19, 0.54);
+}
+
+.tracklist-label {
+  display: block;
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.tracklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tracklist-items li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.22);
+}
+
+.tracklist-items li:last-child {
+  border-bottom: 0;
+}
+
+.track-num {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  min-width: 28px;
+}
+
+.armenian-title {
+  font-family: "Noto Sans Armenian", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.track-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--ivory);
+  flex: 1;
+}
+
+.track-status {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(237, 228, 208, 0.62);
+}
+
+.concept-callout {
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 1px dashed rgba(204, 166, 102, 0.36);
+  background: rgba(38, 57, 84, 0.24);
+  font-size: 13px;
+  color: rgba(237, 228, 208, 0.86);
+}
+
+.concept-callout strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   04 — LA BAND (CERCHIO DI CINQUE MUSICISTI)
+   ========================================================================== */
+.band-preview {
+  background:
+    radial-gradient(circle at 75% 30%, rgba(140, 74, 50, 0.2), transparent 48%),
+    var(--forest);
+}
+
+.band-image-placeholder,
+.wide-placeholder {
+  height: clamp(290px, 46vw, 560px);
+  margin-top: 56px;
+  border-radius: 36px;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(204, 166, 102, 0.2), transparent 45%),
+    linear-gradient(125deg, rgba(38, 57, 84, 0.72), rgba(35, 62, 52, 0.84)),
+    radial-gradient(ellipse at center, #586a54, #141f19);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(204, 166, 102, 0.3);
+}
+
+.band-image-placeholder span,
+.wide-placeholder span {
+  font: clamp(24px, 3.8vw, 48px) var(--serif);
+  letter-spacing: 0.14em;
+  color: rgba(237, 228, 208, 0.78);
+}
+
+.band-image-placeholder small,
+.wide-placeholder small {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-top: 14px;
+  text-transform: uppercase;
+}
+
+.band-strip-members {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.member-mini-slot {
+  padding: 18px 16px;
+  border-radius: 22px 10px 22px 10px;
+  border: 1px solid rgba(204, 166, 102, 0.24);
+  background: linear-gradient(160deg, rgba(35, 62, 52, 0.36), rgba(15, 24, 19, 0.7));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  transition: transform 0.35s var(--ease), border-color 0.35s ease;
+}
+
+.member-mini-slot:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.member-mini-slot em {
+  font-style: normal;
+  font-size: 8.5px;
+  color: var(--gold);
+}
+
+.band-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-top: 48px;
+}
+
+.band-bottom .display {
+  font-size: clamp(42px, 5.8vw, 78px);
+}
+
+/* ==========================================================================
+   05 — LIVE (DATE PASSATE, DATE FUTURE & RITO DEL PALCO)
+   ========================================================================== */
+.live-preview {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(140, 74, 50, 0.24), transparent 46%),
+    linear-gradient(135deg, #1b2d26 0%, #15232b 58%, #0f1813 100%);
+}
+
+.live-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 6vw;
+  align-items: start;
+  padding-top: 72px;
+}
+
+.live-layout h2 {
+  margin: 18px 0 24px;
+}
+
+.live-layout .muted-copy {
+  max-width: 430px;
+}
+
+.live-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.live-cta-group .text-link {
+  margin-top: 0;
+}
+
+.live-schedule-card {
+  width: 100%;
+  border-radius: 34px 14px 34px 14px;
+  border: 1px solid rgba(204, 166, 102, 0.38);
+  padding: 34px 30px;
+  background:
+    radial-gradient(circle at 80% 18%, rgba(204, 166, 102, 0.16), transparent 54%),
+    linear-gradient(165deg, rgba(38, 57, 84, 0.44), rgba(15, 24, 19, 0.88));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.live-schedule-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  padding-bottom: 14px;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.28);
+  margin-bottom: 12px;
+}
+
+.live-mini-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.2);
+}
+
+.live-mini-row:last-of-type {
+  border-bottom: 0;
+}
+
+.live-mini-row time {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+
+.live-mini-row strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.live-mini-row span {
+  display: block;
+  font-size: 11px;
+  color: rgba(237, 228, 208, 0.72);
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   06 — DIARIO / DIETRO IL SUONO
+   ========================================================================== */
+.journal-preview {
+  background: #14221c;
+}
+
+.journal-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 68px 0 48px;
+}
+
+.journal-heading .display {
+  font-size: clamp(50px, 7vw, 98px);
+}
+
+.journal-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 22px;
+}
+
+.journal-tile {
+  min-height: 255px;
+  padding: 30px;
+  border-radius: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(145deg, #2d483b, #15231d);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(204, 166, 102, 0.26);
+  transition: transform 0.55s var(--ease), border-color 0.4s ease;
+}
+
+.journal-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(204, 166, 102, 0.18), transparent 52%),
+    linear-gradient(30deg, transparent, rgba(9, 15, 12, 0.52));
+}
+
+.journal-tile > * {
+  position: relative;
+}
+
+.journal-tile span {
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.journal-tile b {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1.08;
+  font-weight: 400;
+}
+
+.journal-tile p {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: rgba(237, 228, 208, 0.78);
+  max-width: 38ch;
+}
+
+.journal-tile:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.tile-large {
+  grid-row: span 2;
+  min-height: 530px;
+  border-radius: 36px 14px 36px 14px;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(140, 74, 50, 0.28), transparent 55%),
+    linear-gradient(140deg, #2e493b, #0f1813);
+}
+
+.tile-small {
+  background: linear-gradient(140deg, #263e34, #14211c);
+}
+
+.tile-blue {
+  background: linear-gradient(140deg, #263954, #0f1813);
+}
+
+/* ==========================================================================
+   07 — CHIUSURA & FOOTER
+   ========================================================================== */
+.closing {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 60%, rgba(140, 74, 50, 0.22), transparent 50%),
+    radial-gradient(ellipse at 50% 54%, rgba(38, 57, 84, 0.68), transparent 64%),
+    var(--forest);
+}
+
+.closing .eyebrow {
+  margin-bottom: 24px;
+}
+
+.closing .display {
+  font-size: clamp(44px, 7.2vw, 102px);
+  max-width: 15ch;
+}
+
+.closing-orbit {
+  position: absolute;
+  width: min(74vw, 720px);
+  aspect-ratio: 1;
+  border: 1px dashed rgba(204, 166, 102, 0.24);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 42px rgba(204, 166, 102, 0.045),
+    0 0 0 105px rgba(204, 166, 102, 0.025);
+  pointer-events: none;
+  animation: slowspin 80s linear infinite;
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 44px;
+  position: relative;
+  z-index: 2;
+}
+
+.site-footer {
+  padding: 54px var(--pad) 38px;
+  background: var(--forest-deep);
+  border-top: 1px solid rgba(204, 166, 102, 0.22);
+}
+
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1.15fr 1fr;
+  gap: 32px;
+  padding-bottom: 42px;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.2);
+}
+
+.footer-tagline {
+  display: block;
+  margin-top: 10px;
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.footer-col-label {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(204, 166, 102, 0.9);
+  margin-bottom: 8px;
+}
+
+.footer-email {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+  word-break: break-word;
+  display: block;
+}
+
+.footer-email:hover {
+  color: var(--gold);
+}
+
+.footer-sub {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: rgba(237, 228, 208, 0.72);
+}
+
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.footer-social-links a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 166, 102, 0.26);
+}
+
+.footer-social-links a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.footer-bottom-bar {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: rgba(237, 228, 208, 0.56);
+}
+
+/* ==========================================================================
+   PAGINE INTERNE
+   ========================================================================== */
+.page-hero {
+  padding-top: 168px;
+  padding-bottom: 84px;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(140, 74, 50, 0.25), transparent 46%),
+    radial-gradient(ellipse at 75% 40%, rgba(38, 57, 84, 0.52), transparent 54%),
+    var(--forest);
+}
+
+.page-title {
+  font-size: clamp(54px, 9.2vw, 128px);
+  margin: 64px 0 24px;
+}
+
+.page-intro {
+  max-width: 600px;
+}
+
+.page-body {
+  padding-top: 52px;
+  min-height: 400px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.feature-card h2 {
+  font: 40px/1.05 var(--serif);
+  font-weight: 400;
+  margin: 16px 0;
+}
+
+.feature-card p {
+  max-width: 470px;
+}
+
+.large-art {
+  aspect-ratio: 1.12;
+  margin-bottom: 24px;
+}
+
+.blue-art {
+  background:
+    radial-gradient(circle at 60% 35%, rgba(204, 166, 102, 0.3), transparent 36%),
+    radial-gradient(ellipse at 45% 45%, #536b7d, #263954 44%, #0f1813 82%);
+  aspect-ratio: 1.12;
+  margin-bottom: 24px;
+}
+
+.page-note {
+  font-size: 11.5px;
+  color: rgba(204, 166, 102, 0.8);
+  margin-top: 48px;
+}
+
+.page-note code {
+  color: var(--gold);
+}
+
+.prose-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  max-width: 960px;
+  margin: 64px auto;
+  padding: 36px;
+  border-radius: 32px;
+  border: 1px solid rgba(204, 166, 102, 0.22);
+  background: rgba(35, 62, 52, 0.18);
+  font: 21px/1.62 var(--serif);
+  color: #e4dcc8;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.member-card {
+  aspect-ratio: 3 / 4;
+  padding: 22px;
+  border-radius: 120px 120px 22px 22px;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(204, 166, 102, 0.16), transparent 55%),
+    linear-gradient(155deg, #2b4538, #121e18);
+  border: 1px solid rgba(204, 166, 102, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.member-card span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.member-card strong {
+  display: block;
+  font: 400 25px/1.08 var(--serif);
+  color: var(--ivory);
+}
+
+.member-card small {
+  display: block;
+  margin-top: 8px;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Live Page — Date Future & Archivio Live Passati */
+.live-group {
+  max-width: 960px;
+  margin: 0 auto 64px;
+}
+
+.live-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.live-group-header h2 {
+  font: 400 clamp(34px, 4.5vw, 54px)/1 var(--serif);
+  margin: 0;
+}
+
+.events-table {
+  border-top: 1px dashed rgba(204, 166, 102, 0.28);
+}
+
+.event-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.24);
+}
+
+.event-row time {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.event-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.event-row b {
+  font: 400 28px/1.12 var(--serif);
+  color: var(--ivory);
+}
+
+.event-row .event-detail {
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(237, 228, 208, 0.72);
+}
+
+.event-row .event-city {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(204, 166, 102, 0.34);
+  border-radius: 999px;
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+.events-table.is-past .event-row b {
+  color: rgba(237, 228, 208, 0.84);
+}
+
+.inner-journal {
+  margin-top: 20px;
+}
+
+/* Media / EPK (senza scheda tecnica inline, con PDF ufficiale allegato) */
+.epk-overview {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 6vw;
+  max-width: 960px;
+  margin: 0 auto 64px;
+  padding-bottom: 54px;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.24);
+}
+
+.epk-bio-box h2 {
+  font: 400 38px/1.05 var(--serif);
+  margin: 14px 0 18px;
+}
+
+.epk-specs {
+  padding: 28px;
+  border-radius: 28px;
+  border: 1px solid rgba(204, 166, 102, 0.28);
+  background: rgba(35, 62, 52, 0.22);
+}
+
+.epk-specs ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  font-size: 12.5px;
+}
+
+.epk-specs li {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(237, 228, 208, 0.08);
+  color: rgba(237, 228, 208, 0.85);
+}
+
+.epk-specs li strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.media-list {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.media-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 0;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.24);
+}
+
+.media-row > span:first-child {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+
+.media-row b {
+  font: 30px/1.1 var(--serif);
+  font-weight: 400;
+}
+
+.media-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.media-row-actions .text-link {
+  margin-top: 0;
+  padding: 9px 18px;
+}
+
+.media-row-status {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  color: rgba(204, 166, 102, 0.86);
+  text-transform: uppercase;
+  border: 1px solid rgba(204, 166, 102, 0.34);
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+/* Contatti */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8vw;
+  padding: 36px 0;
+}
+
+.contact-block {
+  margin-bottom: 34px;
+  padding: 28px;
+  border-radius: 28px;
+  border: 1px solid rgba(204, 166, 102, 0.24);
+  background: rgba(35, 62, 52, 0.18);
+}
+
+.contact-block .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 10px 0 10px;
+  word-break: break-word;
+}
+
+.contact-email:hover {
+  color: var(--gold);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-details a {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  border: 1px solid rgba(204, 166, 102, 0.28);
+  border-radius: 999px;
+  padding: 13px 20px;
+  max-width: 360px;
+}
+
+.contact-details a:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(204, 166, 102, 0.1);
+}
+/* ==========================================================================
+   FOTO COMPONENTI BAND (v14)
+   ========================================================================== */
+.member-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.member-card.has-photo {
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.member-card.has-photo > span {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  background: rgba(15, 24, 19, 0.74);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(204, 166, 102, 0.35);
+}
+
+.member-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s var(--ease);
+}
+
+.member-card.has-photo:hover .member-photo {
+  transform: scale(1.04);
+}
+
+.member-card.has-photo .member-meta {
+  position: relative;
+  z-index: 2;
+  padding: 42px 16px 18px;
+  background: linear-gradient(to top, rgba(9, 15, 12, 0.95) 35%, rgba(9, 15, 12, 0.58) 76%, transparent 100%);
+}
+/* ==========================================================================
+   FOTO STUDIO NEL DIARIO (v14)
+   ========================================================================== */
+.journal-tile.has-studio-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 15, 12, 0.62) 0%,
+    rgba(9, 15, 12, 0.32) 42%,
+    rgba(9, 15, 12, 0.92) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.journal-tile.has-studio-photo > span,
+.journal-tile.has-studio-photo > div {
+  position: relative;
+  z-index: 2;
+}
+
+.journal-tile-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  opacity: 0.78;
+  transition: transform 0.75s var(--ease), opacity 0.5s ease;
+}
+
+.journal-tile.has-studio-photo:hover .journal-tile-photo {
+  transform: scale(1.04);
+  opacity: 0.92;
+}
+
+
+/* ==========================================================================
+   PLAYER AUDIO DEMO & REGISTRAZIONI LIVE (MEDIA / EPK - v14)
+   ========================================================================== */
+.epk-audio-section {
+  max-width: 960px;
+  margin: 0 auto 64px;
+  padding-bottom: 54px;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.24);
+}
+
+.epk-audio-header {
+  margin-bottom: 28px;
+}
+
+.epk-audio-header h2 {
+  font: 400 clamp(32px, 4.2vw, 48px)/1.05 var(--serif);
+  margin: 12px 0 10px;
+}
+
+.epk-audio-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.audio-panel {
+  padding: 28px;
+  border-radius: 30px 14px 30px 14px;
+  border: 1px solid rgba(204, 166, 102, 0.28);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(204, 166, 102, 0.12), transparent 55%),
+    rgba(15, 24, 19, 0.58);
+}
+
+.audio-panel-live {
+  background:
+    radial-gradient(circle at 18% 85%, rgba(140, 74, 50, 0.18), transparent 55%),
+    rgba(38, 57, 84, 0.24);
+}
+
+.audio-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(204, 166, 102, 0.24);
+}
+
+.audio-panel-title {
+  font: 400 26px/1.1 var(--serif);
+  color: var(--ivory);
+  margin: 0;
+}
+
+.audio-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.audio-track-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(204, 166, 102, 0.2);
+  background: rgba(9, 15, 12, 0.45);
+  transition: border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.audio-track-card.is-playing {
+  border-color: var(--gold);
+  background: rgba(35, 62, 52, 0.38);
+}
+
+.audio-track-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.audio-play-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(204, 166, 102, 0.55);
+  background: rgba(204, 166, 102, 0.1);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 12px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease);
+}
+
+.audio-play-btn:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--forest-deep);
+  transform: scale(1.06);
+}
+
+.audio-play-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.audio-track-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.audio-track-meta strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.audio-track-meta span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(237, 228, 208, 0.65);
+  margin-top: 3px;
+}
+
+.audio-time {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.audio-progress-wrap {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.audio-progress {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(204, 166, 102, 0.24);
+  outline: none;
+  cursor: pointer;
+}
+
+.audio-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+}
+
+.audio-progress::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+}
+
+.audio-progress:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 860px) {
+  .epk-audio-columns {
+    grid-template-columns: 1fr;
+  }
+}
