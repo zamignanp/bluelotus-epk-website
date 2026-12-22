@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1813">
+  <meta name="description" content="Appunti dallo studio sulla colonna sonora 'Ormai va bene così', sul concept album sull'ancestralità e sui live.">
+  <title>Diario (v14) — Blue Lotus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&family=Noto+Sans+Armenian:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a class="wordmark" href="index.html" aria-label="Blue Lotus home">
+        <svg class="wordmark-lotus" viewBox="0 0 64 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4C27 13 26 22 32 31C38 22 37 13 32 4Z" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M32 31C22 27 16 19 18 10C24 14 28 21 32 31Z" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M32 31C42 27 48 19 46 10C40 14 36 21 32 31Z" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M32 31C18 31 9 25 8 17C16 18 24 23 32 31Z" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M32 31C46 31 55 25 56 17C48 18 40 23 32 31Z" stroke="currentColor" stroke-width="1.3"/>
+        </svg>
+        <span>BLUE LOTUS</span>
+      </a>
+      <span class="version-pill" title="Versione del sito">v14</span>
+    </div>
+
+    <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false"><i></i><i></i></button>
+
+    <nav class="main-nav" aria-label="Navigazione principale">
+      <a href="index.html#manifesto">Visione</a>
+      <a href="music.html">Musica</a>
+      <a href="about.html">La Band</a>
+      <a href="live.html">Live</a>
+      <a href="journal.html" class="is-active">Diario</a>
+      <a href="media.html" class="nav-epk">Media / EPK</a>
+      <a href="contact.html">Contatti</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero section-pad">
+      <div class="section-kicker"><span>DIARIO / APPUNTI DAL VIAGGIO</span><span>DIETRO IL SUONO • v14</span></div>
+      <h1 class="display page-title">Frammenti<br><em>di un percorso.</em></h1>
+      <p class="page-intro">Riflessioni dallo studio, istantanee dai live a Padova e appunti sulla colonna sonora «Ormai va bene così» e sul concept album sull'ancestralità.</p>
+    </section>
+
+    <section class="page-body section-pad">
+      <section class="journal-grid inner-journal reveal">
+        <article class="journal-tile tile-large has-studio-photo">
+          <img class="journal-tile-photo" data-studio-photo src="assets/photos/studio.jpg" alt="Blue Lotus in studio di registrazione" loading="lazy" onerror="this.remove(); this.parentElement.classList.remove('has-studio-photo');">
+          <span>01 / COLONNA SONORA &amp; MIXAGGIO</span>
+          <div>
+            <b>«Ormai va bene così»: quattro brani per il cinema</b>
+            <p>Ti aspetto, Echoes, կողոպուտ (koghoput) e Zunami: il lavoro sul suono analogico, sulla profondità dello spazio e sull'equilibrio tra quiete e saturazione per il cortometraggio.</p>
+          </div>
+        </article>
+        <article class="journal-tile tile-small has-studio-photo">
+          <img class="journal-tile-photo" data-ancestralita-photo src="assets/photos/ancestralita.jpg" alt="Concept Album Ancestralità" loading="lazy" onerror="this.remove(); this.parentElement.classList.remove('has-studio-photo');">
+          <span>02 / CONCEPT ALBUM &amp; ANCESTRALITÀ</span>
+          <div>
+            <b>Scavare nelle radici dell'ancestralità</b>
+            <p>La scrittura del primo concept album (titolo in via di definizione): memoria arcaica, rito elettrico e visione.</p>
+          </div>
+        </article>
+        <article class="journal-tile tile-small tile-blue has-studio-photo">
+          <img class="journal-tile-photo" data-live-photo src="assets/photos/live.jpg" alt="Blue Lotus Live" loading="lazy" onerror="this.remove(); this.parentElement.classList.remove('has-studio-photo');">
+          <span>03 / DIMENSIONE LIVE</span>
+          <div>
+            <b>Dai festival di Padova ai club invernali</b>
+            <p>Dallo Scoutenati al Gaspariot Festival, fino alle serate alla Casa del Popolo, al CSO Pedro e alla Galleria 46.</p>
+          </div>
+        </article>
+      </section>
+
+      <p class="page-note">Puoi aggiornare o aggiungere nuovi racconti e fotografie nel file <code>js/content.js</code>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top-grid">
+      <div>
+        <a class="footer-mark" href="index.html">BLUE LOTUS</a>
+        <span class="footer-tagline">UN ESPERIMENTO SONORO • VER. v14</span>
+      </div>
+
+      <div>
+        <span class="footer-col-label">BOOKING & CONTATTI</span>
+        <a class="footer-email" data-email-booking href="mailto:0bluelotus.band@gmail.com">0bluelotus.band@gmail.com</a>
+      </div>
+
+      <div>
+        <span class="footer-col-label">CANALI</span>
+        <div class="footer-social-links">
+          <a data-social="instagram" href="https://instagram.com/bluelotus_band" target="_blank" rel="noreferrer">@BLUELOTUS_BAND ↗</a>
+          <a data-social="youtube" href="https://youtube.com/@bluelotus-y5z?si=Sxb4W8GXaGS8O-Ca" target="_blank" rel="noreferrer">YOUTUBE ↗</a>
+          <a data-social="spotify" href="https://spotify.com/" target="_blank" rel="noreferrer">SPOTIFY ↗</a>
+          <a data-social="bandcamp" href="https://bandcamp.com/" target="_blank" rel="noreferrer">BANDCAMP ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <span>GRAZIE DI ESSERE PARTE DI QUESTO VIAGGIO.</span>
+      <small>© <span data-year></span> BLUE LOTUS — AGGIORNAMENTO v14</small>
+    </div>
+  </footer>
+
+  <script src="js/content.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
